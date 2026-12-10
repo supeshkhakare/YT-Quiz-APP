@@ -8,11 +8,11 @@ import 'package:quiz_generator_app/Provider/theme_provider.dart';
 import 'package:quiz_generator_app/firebase_options.dart';
 import 'package:quiz_generator_app/screens/home_page.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized(); 
+void main() async { 
+  WidgetsFlutterBinding.ensureInitialized(); // Firebase needs this
   await Firebase.initializeApp(
     options:
-        DefaultFirebaseOptions.currentPlatform, 
+        DefaultFirebaseOptions.currentPlatform, // from firebase_options.dart   
   );
   runApp(const MyApp());
 }
@@ -20,7 +20,7 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
- 
+  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
       child: Consumer<ThemeProvider>(builder: (context, obj, _) {
         return MaterialApp(
              debugShowCheckedModeBanner: false,
-            themeMode: obj.themeMode,
+            themeMode: ThemeMode.dark,
             theme: ThemeData(
               brightness: Brightness.light,
               primarySwatch: Colors.deepPurple,

@@ -99,17 +99,6 @@ class _CustomDrawerState extends State<CustomDrawer> {
                     title: "Recents",
                     onTap: () {},
                   ),
-                  SwitchListTile(
-                    title: Text(
-                      "Dark Theme",
-                      style: GoogleFonts.poppins(color: Colors.white),
-                    ),
-                    value: context.watch<ThemeProvider>().isDarkMode,
-                    onChanged: (value) {
-                      context.read<ThemeProvider>().toggleTheme(value);
-                    },
-                    activeColor: Colors.white,
-                  ),
                   drawerItem(
                     icon: LucideIcons.logOut,
                     title: "Logout",

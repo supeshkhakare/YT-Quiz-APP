@@ -68,7 +68,7 @@ class _RegisterPageState extends State<RegisterPage>
       await DataBaseMethods.addUser(userDetailsMap, id);
 
       await register();
-      Future.delayed(const Duration(seconds: 1), () {
+      Future.delayed(const Duration(seconds: 2), () {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => HomePage()),

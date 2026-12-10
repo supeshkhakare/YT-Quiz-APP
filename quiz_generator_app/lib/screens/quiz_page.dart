@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:quiz_generator_app/Provider/theme_provider.dart';
+import 'package:quiz_generator_app/Widgets/responsive_container.dart';
 
 import '../model/quiz_model.dart';
 import 'Result_page.dart';
@@ -58,9 +59,11 @@ class _QuizPageState extends State<QuizPage> {
           style: TextStyle(color: isDark ? Colors.white : Colors.black),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
+      body: ResponsiveContainer(
+        maxWidth: 720,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
@@ -164,6 +167,7 @@ class _QuizPageState extends State<QuizPage> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
