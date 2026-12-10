@@ -14,7 +14,7 @@ void main() async {
     options:
         DefaultFirebaseOptions.currentPlatform, // from firebase_options.dart   
   );
-  runApp(const MyApp());
+  runApp(const MyApp()); 
 }
 
 class MyApp extends StatelessWidget {

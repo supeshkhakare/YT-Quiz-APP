@@ -1,18 +1,21 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 import '../model/quiz_model.dart';
 
 class ApiService {
-  // Override at build/run time with:
-  // flutter run --dart-define=TUBEIQ_API_URL=https://your-api-domain.com
+  // Override at build/run time if needed:
+  // flutter run --dart-define=TUBEIQ_API_URL=http://localhost:8000
   static const String _envBaseUrl = String.fromEnvironment('TUBEIQ_API_URL');
 
   static String get baseUrl {
-    if (_envBaseUrl.isNotEmpty) return _envBaseUrl;
-    return kIsWeb ? 'http://localhost:8000' : 'http://10.0.2.2:8000';
+    if (_envBaseUrl.isNotEmpty) {
+      return _envBaseUrl.endsWith('/')
+          ? _envBaseUrl.substring(0, _envBaseUrl.length - 1)
+          : _envBaseUrl;
+    }
+    return 'https://tubeiq-backend.onrender.com';
   }
 
   static Future<ProcessVideoResult> processVideo(String youtubeUrl) async {
