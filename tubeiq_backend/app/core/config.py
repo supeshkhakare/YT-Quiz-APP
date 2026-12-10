@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     mongodb_vector_index: str = "video_chunks_vector_index"
     redis_url: str = ""
     redis_ttl_seconds: int = 86400
+    supadata_api_key: str = ""
+    youtube_proxy_url: str = ""
     host: str = "0.0.0.0"
     port: int = 8000
 
